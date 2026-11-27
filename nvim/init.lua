@@ -297,53 +297,6 @@ require("lazy").setup({
 		},
 	},
 
-	-- Instant visual jumps (replaces hop/leap)
-	{
-		"folke/flash.nvim",
-		event = "VeryLazy",
-		opts = {
-			modes = {
-				char = {
-					jump_labels = true,
-				},
-			},
-		},
-		keys = {
-			{
-				"S",
-				mode = { "n", "x", "o" },
-				function()
-					require("flash").treesitter()
-				end,
-				desc = "Flash: Select treesitter node",
-			},
-			{
-				"r",
-				mode = "o",
-				function()
-					require("flash").remote()
-				end,
-				desc = "Flash: Remote operator-pending jump",
-			},
-			{
-				"R",
-				mode = { "o", "x" },
-				function()
-					require("flash").treesitter_search()
-				end,
-				desc = "Flash: Treesitter search",
-			},
-			{
-				"<c-s>",
-				mode = { "c" },
-				function()
-					require("flash").toggle()
-				end,
-				desc = "Flash: Toggle search jump",
-			},
-		},
-	},
-
 	-- Live diagnostics / references panel (replaces plain quickfix)
 	{
 		"folke/trouble.nvim",

@@ -23,8 +23,8 @@
 !/htop/**
 !/kitty/
 !/kitty/**
-!/systemd/
-!/systemd/**
+/opencode/
+/systemd/
 !/ghostty/
 !/ghostty/**
 !/nvim/
@@ -52,8 +52,7 @@ nvim/*lock*
 !/qutebrowser/**
 !/QuodLibet/
 !/QuodLibet/**
-!/flameshot/
-!/flameshot/**
+/flameshot/
 /zsh/.zcompdump
 
 

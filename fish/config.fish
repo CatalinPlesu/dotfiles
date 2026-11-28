@@ -17,6 +17,9 @@ if status is-interactive
     fish_add_path ~/.local/share/npm-global/bin
     fish_add_path "$(go env GOPATH)/bin"
     fish_add_path ~/.bun/bin
+    fish_add_path ~/.pulumi/bin
+    fish_add_path /home/catalin/w/exp/xp/bin
+    fish_add_path ~/w/dev/monarch/bin
 
     function update_path_cwd --on-variable PWD
         if set -q PWD_PREV
@@ -88,3 +91,10 @@ end
 # bun
 set --export BUN_INSTALL "$HOME/.bun"
 set --export PATH $BUN_INSTALL/bin $PATH
+set -gx PULUMI_CONFIG_PASSPHRASE_FILE $HOME/.config/pulumi/passphrase
+mise activate fish | source
+mise activate fish | source
+
+# Qwen Code PATH block begin
+set -gx PATH '/home/catalin/.local/bin' $PATH
+# Qwen Code PATH block end

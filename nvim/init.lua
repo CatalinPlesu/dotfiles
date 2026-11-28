@@ -297,47 +297,6 @@ require("lazy").setup({
 		},
 	},
 
-	-- Instant visual jumps (replaces hop/leap)
-	{
-		"folke/flash.nvim",
-		event = "VeryLazy",
-		opts = {},
-		keys = {
-			{
-				"S",
-				mode = { "n", "x", "o" },
-				function()
-					require("flash").treesitter()
-				end,
-				desc = "Flash: Select treesitter node",
-			},
-			{
-				"r",
-				mode = "o",
-				function()
-					require("flash").remote()
-				end,
-				desc = "Flash: Remote operator-pending jump",
-			},
-			{
-				"R",
-				mode = { "o", "x" },
-				function()
-					require("flash").treesitter_search()
-				end,
-				desc = "Flash: Treesitter search",
-			},
-			{
-				"<c-s>",
-				mode = { "c" },
-				function()
-					require("flash").toggle()
-				end,
-				desc = "Flash: Toggle search jump",
-			},
-		},
-	},
-
 	-- Live diagnostics / references panel (replaces plain quickfix)
 	{
 		"folke/trouble.nvim",
@@ -622,13 +581,17 @@ require("lazy").setup({
 						"Code: Search workspace symbols across all files"
 					)
 					map("<leader>cr", vim.lsp.buf.rename, "Code: Rename symbol across project")
-					map("<leader>ca", vim.lsp.buf.code_action, "Code: Show available code actions (fixes, refactors)")
+					map(
+						"<leader>ca",
+						"<cmd>FzfLua lsp_code_actions<CR>",
+						"Code: Show available code actions (fixes, refactors)"
+					)
 					map("K", vim.lsp.buf.hover, "Show hover documentation for symbol under cursor")
 					map("gD", vim.lsp.buf.declaration, "Go to declaration (header/forward decl)")
 
 					-- Helix Space-mode flat aliases (single key, same targets as above)
 					map("<leader>r", vim.lsp.buf.rename, "Code: Rename symbol (Helix Space+r)")
-					map("<leader>a", vim.lsp.buf.code_action, "Code: Code action (Helix Space+a)")
+					map("<leader>a", "<cmd>FzfLua lsp_code_actions<CR>", "Code: Code action (Helix Space+a)")
 					map("<leader>k", vim.lsp.buf.hover, "Hover docs (Helix Space+k)")
 					map("<leader>s", "<cmd>FzfLua lsp_document_symbols<CR>", "Code: Document symbols (Helix Space+s)")
 					map(
@@ -934,6 +897,31 @@ require("lazy").setup({
 		end,
 	},
 
+	-- Sticky class/function headers for deep C# nesting
+	{
+		"nvim-treesitter/nvim-treesitter-context",
+		event = { "BufReadPost", "BufNewFile" },
+		keys = {
+			{ "<leader>uc", "<cmd>TSContextToggle<CR>", desc = "UI: Toggle sticky code context header" },
+		},
+		opts = {
+			max_lines = 3,
+			trim_scope = "outer",
+			mode = "cursor",
+		},
+	},
+
+	-- Project-wide search/replace panel
+	{
+		"nvim-pack/nvim-spectre",
+		dependencies = { "nvim-lua/plenary.nvim" },
+		cmd = "Spectre",
+		keys = {
+			{ "<leader>R", "<cmd>Spectre<CR>", desc = "Replace: Open Spectre across project" },
+		},
+		opts = {},
+	},
+
 	-- ========================================================================
 	-- UTILITIES
 	-- ========================================================================
@@ -961,5 +949,16 @@ require("lazy").setup({
 }, {
 	rocks = {
 		enabled = false,
+	},
+	performance = {
+		rtp = {
+			disabled_plugins = {
+				"gzip",
+				"tarPlugin",
+				"tohtml",
+				"tutor",
+				"zipPlugin",
+			},
+		},
 	},
 })

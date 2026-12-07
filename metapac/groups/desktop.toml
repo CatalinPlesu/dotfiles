@@ -10,7 +10,6 @@ packages = [
   "qdirstat",
   "fonts-jetbrains-mono",
   "fonts-font-awesome",
-  "ubuntu-restricted-extras",
   "steam-installer",
   "flatpak",
 ]

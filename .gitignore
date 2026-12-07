@@ -64,3 +64,5 @@ __pycache__/
 !/zed/settings.json
 !/btop/
 !/btop/**
+!/metapac/
+!/metapac/**

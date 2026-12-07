@@ -1,0 +1,25 @@
+[apt]
+packages = [
+  "keepassxc", "qbittorrent", "krita", "flameshot", "calibre", "zeal", "qutebrowser",
+  "qdirstat", "fonts-jetbrains-mono", "fonts-font-awesome", "ubuntu-restricted-extras",
+  "steam-installer", "flatpak",
+]
+
+[flatpak]
+repos = [
+  { name = "system:flathub", options = { url = "https://dl.flathub.org/repo/" } },
+]
+packages = [
+  "com.moonlight_stream.Moonlight",
+  "com.protonvpn.www",
+  "com.usebruno.Bruno",
+  "com.visualstudio.code",
+  "dev.zed.Zed",
+  "io.missioncenter.MissionCenter",
+  "io.podman_desktop.PodmanDesktop",
+  "md.obsidian.Obsidian",
+  "net.cozic.joplin_desktop",
+  "net.waterfox.waterfox",
+  "org.chromium.Chromium",
+  "org.telegram.desktop",
+]

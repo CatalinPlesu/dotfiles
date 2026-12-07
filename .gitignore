@@ -58,3 +58,9 @@ nvim/*lock*
 
 
 __pycache__/
+!/mise/
+!/mise/config.toml
+!/zed/
+!/zed/settings.json
+!/btop/
+!/btop/**

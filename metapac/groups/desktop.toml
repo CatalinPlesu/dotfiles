@@ -19,6 +19,7 @@ repos = [
   { name = "system:flathub", options = { url = "https://dl.flathub.org/repo/" } },
 ]
 packages = [
+  "com.github.unrud.VideoDownloader",
   "com.moonlight_stream.Moonlight",
   "com.protonvpn.www",
   "com.usebruno.Bruno",

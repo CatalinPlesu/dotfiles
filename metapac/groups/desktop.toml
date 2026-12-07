@@ -1,8 +1,18 @@
 [apt]
 packages = [
-  "keepassxc", "qbittorrent", "krita", "flameshot", "calibre", "zeal", "qutebrowser",
-  "qdirstat", "fonts-jetbrains-mono", "fonts-font-awesome", "ubuntu-restricted-extras",
-  "steam-installer", "flatpak",
+  "keepassxc",
+  "qbittorrent",
+  "krita",
+  "flameshot",
+  "calibre",
+  "zeal",
+  "qutebrowser",
+  "qdirstat",
+  "fonts-jetbrains-mono",
+  "fonts-font-awesome",
+  "ubuntu-restricted-extras",
+  "steam-installer",
+  "flatpak",
 ]
 
 [flatpak]

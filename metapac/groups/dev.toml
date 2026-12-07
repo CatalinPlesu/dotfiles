@@ -2,6 +2,9 @@
 # Language toolchains, npm/mise tools and AI agents run in podman containers.
 [apt]
 packages = [
-  "build-essential", "git", "podman-docker", "podman-compose",
+  "build-essential",
+  "git",
+  "podman-docker",
+  "podman-compose",
   { name = "podman", hooks = { after_sync = ["systemctl", "--user", "enable", "--now", "podman.socket"] } },
 ]

@@ -646,35 +646,33 @@ require("lazy").setup({
 				},
 			})
 
+			-- Capabilities shared by every LSP server (blink.cmp + defaults).
 			local capabilities = vim.lsp.protocol.make_client_capabilities()
 			capabilities = vim.tbl_deep_extend("force", capabilities, require("blink.cmp").get_lsp_capabilities())
+			vim.lsp.config("*", { capabilities = capabilities })
 
-			local servers = {
-				lua_ls = {
-					settings = {
-						Lua = {
-							-- runtime/workspace.library resolved dynamically by lazydev.nvim
-							completion = {
-								callSnippet = "Replace",
-							},
+			vim.lsp.config("lua_ls", {
+				settings = {
+					Lua = {
+						-- runtime/workspace.library resolved dynamically by lazydev.nvim
+						completion = {
+							callSnippet = "Replace",
 						},
 					},
 				},
-			}
-
-			local ensure_installed = vim.tbl_keys(servers or {})
-			vim.list_extend(ensure_installed, { "stylua" })
-			require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
-
-			require("mason-lspconfig").setup({
-				handlers = {
-					function(server_name)
-						local server = servers[server_name] or {}
-						server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-						require("lspconfig")[server_name].setup(server)
-					end,
-				},
 			})
+
+			-- mason-lspconfig v2 installs these servers and enables them itself via
+			-- vim.lsp.enable (automatic_enable); no handlers needed.
+			require("mason-lspconfig").setup({
+				ensure_installed = { "lua_ls" },
+			})
+			-- Non-LSP tools (formatters, linters) go through mason-tool-installer.
+			require("mason-tool-installer").setup({ ensure_installed = { "stylua" } })
+
+			-- F# language server. Not packaged in Mason, install with:
+			--   dotnet tool install --global fsautocomplete
+			vim.lsp.enable("fsautocomplete")
 		end,
 	},
 
@@ -702,6 +700,7 @@ require("lazy").setup({
 				}
 			end,
 			formatters_by_ft = {
+				fsharp = { "fantomas" },
 				lua = { "stylua" },
 			},
 		},
@@ -780,6 +779,7 @@ require("lazy").setup({
 			local ts = require("nvim-treesitter")
 			local parsers = {
 				"c_sharp",
+				"fsharp",
 				"html",
 				"lua",
 				"markdown",

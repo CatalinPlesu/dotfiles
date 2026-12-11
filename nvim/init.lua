@@ -601,7 +601,13 @@ require("lazy").setup({
 					)
 
 					local client = vim.lsp.get_client_by_id(event.data.client_id)
-					if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
+					-- fsautocomplete answers highlight requests with "-32603: No line in ..."
+					-- whenever its doc copy lags the buffer, spamming notifications.
+					if
+						client
+						and client.name ~= "fsautocomplete"
+						and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight)
+					then
 						local highlight_augroup = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
 						vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
 							buffer = event.buf,
@@ -673,6 +679,30 @@ require("lazy").setup({
 			-- F# language server. Not packaged in Mason, install with:
 			--   dotnet tool install --global fsautocomplete
 			vim.lsp.enable("fsautocomplete")
+		end,
+	},
+
+	-- F# Interactive (REPL). LSP stays with fsautocomplete above.
+	{
+		"ionide/Ionide-vim",
+		ft = { "fsharp" },
+		init = function()
+			vim.g["fsharp#lsp_auto_setup"] = 0
+			vim.g["fsharp#fsi_keymap"] = "none"
+			vim.g["fsharp#fsi_window_command"] = "botright vnew"
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = "fsharp",
+				callback = function(args)
+					local map = function(mode, lhs, rhs, desc)
+						vim.keymap.set(mode, lhs, rhs, { buffer = args.buf, silent = true, desc = "FSI: " .. desc })
+					end
+					map("n", "<leader>i", "<cmd>call fsharp#sendLineToFsi()<CR>", "Send line")
+					map("x", "<leader>i", ":<C-u>call fsharp#sendSelectionToFsi()<CR>", "Send selection")
+					map("n", "<leader>I", "<cmd>FsiEvalBuffer<CR>", "Send whole file")
+					map("n", "<leader>v", "<cmd>call fsharp#toggleFsi()<CR>", "Show/hide window")
+					map("n", "<leader>m", "<cmd>FsiReset<CR>", "Reset session")
+				end,
+			})
 		end,
 	},
 

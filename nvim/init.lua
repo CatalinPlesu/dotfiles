@@ -4,6 +4,11 @@ vim.g.loaded_perl_provider = 0
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider = 0
 
+-- `dotnet tool install --global` puts roslyn-language-server, fsautocomplete and
+-- fantomas here. Add it ourselves so they're found even when nvim is started
+-- from something that didn't load the fish PATH.
+vim.env.PATH = vim.env.HOME .. "/.dotnet/tools:" .. vim.env.PATH
+
 -- ============================================================================
 -- LEADER KEYS
 -- ============================================================================
@@ -689,7 +694,7 @@ require("lazy").setup({
 		init = function()
 			vim.g["fsharp#lsp_auto_setup"] = 0
 			vim.g["fsharp#fsi_keymap"] = "none"
-			vim.g["fsharp#fsi_window_command"] = "botright vnew"
+			vim.g["fsharp#fsi_window_command"] = "botright 10new"
 			vim.api.nvim_create_autocmd("FileType", {
 				pattern = "fsharp",
 				callback = function(args)

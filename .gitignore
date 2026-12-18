@@ -7,14 +7,11 @@
 !/helix/**
 /helix/runtime
 !/herdr/
-!/herdr/config.toml
 !/fish/config.fish
 # opencode - opencode.json contains secrets (e.g. VIKUNJA_API_TOKEN), never track
 /opencode/opencode.json
 /opencode/opencode.jsonc
 /opencode/auth.json
-!/qtile/
-!/qtile/**
 !/bat/
 !/bat/**
 !/git/
@@ -30,8 +27,6 @@
 !/nvim/
 !/nvim/**
 nvim/*lock*
-!/nvim.back/
-!/nvim.back/**
 !/shell/
 !/shell/**
 !/starship/
@@ -42,27 +37,10 @@ nvim/*lock*
 !/nix/**
 !/warpd/
 !/warpd/**
-!/zsh/
-!/zsh/**
-!/calibre/
-!/calibre/**
 !/keyd/
 !/keyd/**
-!/qutebrowser/
-!/qutebrowser/**
-!/QuodLibet/
-!/QuodLibet/**
 /flameshot/
-/zsh/.zcompdump
 
 
 
 __pycache__/
-!/mise/
-!/mise/config.toml
-!/zed/
-!/zed/settings.json
-!/btop/
-!/btop/**
-!/metapac/
-!/metapac/**

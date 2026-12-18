@@ -1,0 +1,3 @@
+# metapac: declarative packages for the Ubuntu laptop.
+# Only apt and flatpak. No snap. No cargo/npm/mise/uv: dev toolchains live in containers.
+enabled_backends = ["apt", "flatpak"]

@@ -23,8 +23,8 @@
 !/htop/**
 !/kitty/
 !/kitty/**
-!/systemd/
-!/systemd/**
+/opencode/
+/systemd/
 !/ghostty/
 !/ghostty/**
 !/nvim/
@@ -52,10 +52,17 @@ nvim/*lock*
 !/qutebrowser/**
 !/QuodLibet/
 !/QuodLibet/**
-!/flameshot/
-!/flameshot/**
+/flameshot/
 /zsh/.zcompdump
 
 
 
 __pycache__/
+!/mise/
+!/mise/config.toml
+!/zed/
+!/zed/settings.json
+!/btop/
+!/btop/**
+!/metapac/
+!/metapac/**

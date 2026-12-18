@@ -1,0 +1,28 @@
+# Shell / CLI tools on the host
+[apt]
+packages = [
+  "fish",
+  "zoxide",
+  "fzf",
+  "eza",
+  "btop",
+  "htop",
+  "fastfetch",
+  "fd-find",
+  "ripgrep",
+  "ugrep",
+  "tldr",
+  "yt-dlp",
+  "ffmpeg",
+  "unrar",
+  "restic",
+  "adb",
+  "fastboot",
+  "squashfs-tools",
+  "sysstat",
+  "xclip",
+  "radeontop",
+  "neovim",
+  "kitty",
+  { name = "syncthing", hooks = { after_sync = ["systemctl", "--user", "enable", "--now", "syncthing.service"] } },
+]

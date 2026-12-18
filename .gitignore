@@ -8,6 +8,8 @@
 /helix/runtime
 !/herdr/
 !/fish/config.fish
+!/fish/
+!/fish/**
 # opencode - opencode.json contains secrets (e.g. VIKUNJA_API_TOKEN), never track
 /opencode/opencode.json
 /opencode/opencode.jsonc
@@ -16,8 +18,8 @@
 !/bat/**
 !/git/
 !/git/**
-!/htop/
-!/htop/**
+!/kitty/
+!/kitty/**
 !/kitty/
 !/kitty/**
 /opencode/
@@ -27,8 +29,6 @@
 !/nvim/
 !/nvim/**
 nvim/*lock*
-!/shell/
-!/shell/**
 !/starship/
 !/starship/**
 !/tmux/
@@ -44,3 +44,4 @@ nvim/*lock*
 
 
 __pycache__/
+/fish/fish_variables

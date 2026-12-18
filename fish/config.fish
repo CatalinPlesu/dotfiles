@@ -21,6 +21,17 @@ if status is-interactive
     fish_add_path /home/catalin/w/exp/xp/bin
     fish_add_path ~/w/dev/monarch/bin
     fish_add_path ~/.opencode/bin
+    fish_add_path ~/.local/share/go/bin
+    fish_add_path ~/dev/flutter/bin
+    fish_add_path ~/.pub-cache/bin
+
+    # XDG-style extras (port of shell/env)
+    set -gx LESSHISTFILE -
+    set -gx TMUX_TMPDIR $XDG_RUNTIME_DIR
+    set -gx CARGO_HOME "$XDG_DATA_HOME/cargo"
+    set -gx GOPATH "$XDG_DATA_HOME/go"
+    set -gx NODE_REPL_HISTORY "$XDG_DATA_HOME/node_repl_history"
+    set -gx NPM_CONFIG_USERCONFIG "$XDG_CONFIG_HOME/npm/npmrc"
 
     function update_path_cwd --on-variable PWD
         if set -q PWD_PREV

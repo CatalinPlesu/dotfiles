@@ -13,14 +13,6 @@ if status is-interactive
     fish_add_path ~/scripts
     fish_add_path ~/.atuin/bin
     fish_add_path ~/.local/bin
-    fish_add_path ~/.dotnet/tools
-    fish_add_path ~/.local/share/npm-global/bin
-    fish_add_path "$(go env GOPATH)/bin"
-    fish_add_path ~/.bun/bin
-    fish_add_path ~/.pulumi/bin
-    fish_add_path /home/catalin/w/exp/xp/bin
-    fish_add_path ~/w/dev/monarch/bin
-    fish_add_path ~/.opencode/bin
 
     function update_path_cwd --on-variable PWD
         if set -q PWD_PREV

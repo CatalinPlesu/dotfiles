@@ -45,3 +45,5 @@ nvim/*lock*
 
 __pycache__/
 /fish/fish_variables
+/fish/functions/dwm.fish
+/fish/functions/dwm-stop.fish

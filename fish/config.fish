@@ -18,7 +18,7 @@ if status is-interactive
     fish_add_path "$(go env GOPATH)/bin"
     fish_add_path ~/.bun/bin
     fish_add_path ~/.pulumi/bin
-    fish_add_path /home/catalin/w/exp/xp/bin
+    fish_add_path ~/w/exp/xp/bin
     fish_add_path ~/w/dev/monarch/bin
     fish_add_path ~/.opencode/bin
     fish_add_path ~/.local/share/go/bin
@@ -107,6 +107,6 @@ set -gx PULUMI_CONFIG_PASSPHRASE_FILE $HOME/.config/pulumi/passphrase
 mise activate fish | source
 
 # Qwen Code PATH block begin
-set -gx PATH '/home/catalin/.local/bin' $PATH
+contains ~/.local/bin $PATH; or set -gx PATH ~/.local/bin $PATH
 # Qwen Code PATH block end
 set -gx COLORTERM truecolor

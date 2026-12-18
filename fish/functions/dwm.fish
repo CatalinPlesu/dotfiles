@@ -16,7 +16,7 @@ function dwm --description 'Start the dwm session (Xephyr + dwm + ghostty), deta
 
     # dwm-launch runs the session under setsid, so closing this terminal
     # (SIGHUP) cannot take dwm or Xephyr down with it.
-    if /home/user/.local/bin/dwm-launch
+    if ~/.local/bin/dwm-launch
         echo "dwm: started on :80 (detached; close this terminal freely)"
         return 0
     end

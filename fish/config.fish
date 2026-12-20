@@ -13,6 +13,8 @@ if status is-interactive
     fish_add_path ~/scripts
     fish_add_path ~/.atuin/bin
     fish_add_path ~/.local/bin
+    fish_add_path ~/.nix-profile/bin
+    fish_add_path ~/.opencode/bin
 
     function update_path_cwd --on-variable PWD
         if set -q PWD_PREV

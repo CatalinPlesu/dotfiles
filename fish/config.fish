@@ -1,3 +1,12 @@
+# -------------------------------------------------------------------------
+# 0. Machine-specific config
+#    Sourced only when fish/hosts/<hostname>.fish exists
+# -------------------------------------------------------------------------
+set -l _host_config (status dirname)/hosts/$hostname.fish
+if test -f "$_host_config"
+    source "$_host_config"
+end
+
 if status is-interactive
     # -------------------------------------------------------------------------
     # 1. Environment Variables
@@ -8,23 +17,10 @@ if status is-interactive
     set -gx SUDO_EDITOR nvim
 
     # -------------------------------------------------------------------------
-    # 2. PATH Additions
+    # 2. PATH Additions (portable; machine-specific paths live in hosts/)
     # -------------------------------------------------------------------------
-    fish_add_path ~/scripts
-    fish_add_path ~/.atuin/bin
     fish_add_path ~/.local/bin
-    fish_add_path ~/.nix-profile/bin
-    fish_add_path ~/.dotnet/tools
-    fish_add_path ~/.local/share/npm-global/bin
-    fish_add_path "$(go env GOPATH)/bin"
-    fish_add_path ~/.bun/bin
-    fish_add_path ~/.pulumi/bin
-    fish_add_path ~/w/exp/xp/bin
-    fish_add_path ~/w/dev/monarch/bin
     fish_add_path ~/.opencode/bin
-    fish_add_path ~/.local/share/go/bin
-    fish_add_path ~/dev/flutter/bin
-    fish_add_path ~/.pub-cache/bin
 
     # XDG-style extras (port of shell/env)
     set -gx LESSHISTFILE -
@@ -100,12 +96,6 @@ if status is-interactive
     type -q mise; and mise activate fish | source
     type -q zoxide; and zoxide init fish | source
 end
-
-# bun
-set --export BUN_INSTALL "$HOME/.bun"
-set --export PATH $BUN_INSTALL/bin $PATH
-set -gx PULUMI_CONFIG_PASSPHRASE_FILE $HOME/.config/pulumi/passphrase
-mise activate fish | source
 
 # Qwen Code PATH block begin
 contains ~/.local/bin $PATH; or set -gx PATH ~/.local/bin $PATH

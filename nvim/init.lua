@@ -4,6 +4,11 @@ vim.g.loaded_perl_provider = 0
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider = 0
 
+-- `dotnet tool install --global` puts roslyn-language-server, fsautocomplete and
+-- fantomas here. Add it ourselves so they're found even when nvim is started
+-- from something that didn't load the fish PATH.
+vim.env.PATH = vim.env.HOME .. "/.dotnet/tools:" .. vim.env.PATH
+
 -- ============================================================================
 -- LEADER KEYS
 -- ============================================================================
@@ -601,7 +606,13 @@ require("lazy").setup({
 					)
 
 					local client = vim.lsp.get_client_by_id(event.data.client_id)
-					if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
+					-- fsautocomplete answers highlight requests with "-32603: No line in ..."
+					-- whenever its doc copy lags the buffer, spamming notifications.
+					if
+						client
+						and client.name ~= "fsautocomplete"
+						and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight)
+					then
 						local highlight_augroup = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
 						vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
 							buffer = event.buf,
@@ -646,34 +657,56 @@ require("lazy").setup({
 				},
 			})
 
+			-- Capabilities shared by every LSP server (blink.cmp + defaults).
 			local capabilities = vim.lsp.protocol.make_client_capabilities()
 			capabilities = vim.tbl_deep_extend("force", capabilities, require("blink.cmp").get_lsp_capabilities())
+			vim.lsp.config("*", { capabilities = capabilities })
 
-			local servers = {
-				lua_ls = {
-					settings = {
-						Lua = {
-							-- runtime/workspace.library resolved dynamically by lazydev.nvim
-							completion = {
-								callSnippet = "Replace",
-							},
+			vim.lsp.config("lua_ls", {
+				settings = {
+					Lua = {
+						-- runtime/workspace.library resolved dynamically by lazydev.nvim
+						completion = {
+							callSnippet = "Replace",
 						},
 					},
 				},
-			}
+			})
 
-			local ensure_installed = vim.tbl_keys(servers or {})
-			vim.list_extend(ensure_installed, { "stylua" })
-			require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
-
+			-- mason-lspconfig v2 installs these servers and enables them itself via
+			-- vim.lsp.enable (automatic_enable); no handlers needed.
 			require("mason-lspconfig").setup({
-				handlers = {
-					function(server_name)
-						local server = servers[server_name] or {}
-						server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-						require("lspconfig")[server_name].setup(server)
-					end,
-				},
+				ensure_installed = { "lua_ls" },
+			})
+			-- Non-LSP tools (formatters, linters) go through mason-tool-installer.
+			require("mason-tool-installer").setup({ ensure_installed = { "stylua" } })
+
+			-- F# language server. Not packaged in Mason, install with:
+			--   dotnet tool install --global fsautocomplete
+			vim.lsp.enable("fsautocomplete")
+		end,
+	},
+
+	-- F# Interactive (REPL). LSP stays with fsautocomplete above.
+	{
+		"ionide/Ionide-vim",
+		ft = { "fsharp" },
+		init = function()
+			vim.g["fsharp#lsp_auto_setup"] = 0
+			vim.g["fsharp#fsi_keymap"] = "none"
+			vim.g["fsharp#fsi_window_command"] = "botright 10new"
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = "fsharp",
+				callback = function(args)
+					local map = function(mode, lhs, rhs, desc)
+						vim.keymap.set(mode, lhs, rhs, { buffer = args.buf, silent = true, desc = "FSI: " .. desc })
+					end
+					map("n", "<leader>i", "<cmd>call fsharp#sendLineToFsi()<CR>", "Send line")
+					map("x", "<leader>i", ":<C-u>call fsharp#sendSelectionToFsi()<CR>", "Send selection")
+					map("n", "<leader>I", "<cmd>FsiEvalBuffer<CR>", "Send whole file")
+					map("n", "<leader>v", "<cmd>call fsharp#toggleFsi()<CR>", "Show/hide window")
+					map("n", "<leader>m", "<cmd>FsiReset<CR>", "Reset session")
+				end,
 			})
 		end,
 	},
@@ -702,6 +735,7 @@ require("lazy").setup({
 				}
 			end,
 			formatters_by_ft = {
+				fsharp = { "fantomas" },
 				lua = { "stylua" },
 			},
 		},
@@ -780,6 +814,7 @@ require("lazy").setup({
 			local ts = require("nvim-treesitter")
 			local parsers = {
 				"c_sharp",
+				"fsharp",
 				"html",
 				"lua",
 				"markdown",

@@ -14,7 +14,25 @@ if status is-interactive
     fish_add_path ~/.atuin/bin
     fish_add_path ~/.local/bin
     fish_add_path ~/.nix-profile/bin
+    fish_add_path ~/.dotnet/tools
+    fish_add_path ~/.local/share/npm-global/bin
+    fish_add_path "$(go env GOPATH)/bin"
+    fish_add_path ~/.bun/bin
+    fish_add_path ~/.pulumi/bin
+    fish_add_path ~/w/exp/xp/bin
+    fish_add_path ~/w/dev/monarch/bin
     fish_add_path ~/.opencode/bin
+    fish_add_path ~/.local/share/go/bin
+    fish_add_path ~/dev/flutter/bin
+    fish_add_path ~/.pub-cache/bin
+
+    # XDG-style extras (port of shell/env)
+    set -gx LESSHISTFILE -
+    set -gx TMUX_TMPDIR $XDG_RUNTIME_DIR
+    set -gx CARGO_HOME "$XDG_DATA_HOME/cargo"
+    set -gx GOPATH "$XDG_DATA_HOME/go"
+    set -gx NODE_REPL_HISTORY "$XDG_DATA_HOME/node_repl_history"
+    set -gx NPM_CONFIG_USERCONFIG "$XDG_CONFIG_HOME/npm/npmrc"
 
     function update_path_cwd --on-variable PWD
         if set -q PWD_PREV
@@ -90,6 +108,6 @@ set -gx PULUMI_CONFIG_PASSPHRASE_FILE $HOME/.config/pulumi/passphrase
 mise activate fish | source
 
 # Qwen Code PATH block begin
-set -gx PATH '/home/catalin/.local/bin' $PATH
+contains ~/.local/bin $PATH; or set -gx PATH ~/.local/bin $PATH
 # Qwen Code PATH block end
 set -gx COLORTERM truecolor

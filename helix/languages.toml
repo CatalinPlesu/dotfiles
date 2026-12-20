@@ -45,3 +45,19 @@ constantValues = false
 functionTypeParameters = false
 parameterNames = false
 rangeVariableTypes = false
+
+
+# ==========================================
+# F# / fsautocomplete Setup
+# Install: dotnet tool install --global fsautocomplete
+# ==========================================
+
+[[language]]
+name = "fsharp"
+roots = ["*.sln", "*.slnx", "*.fsproj"]
+language-servers = ["fsautocomplete"]
+auto-format = true  # formats via FSAC (uses Fantomas internally)
+
+[language-server.fsautocomplete]
+command = "fsautocomplete"
+config = { AutomaticWorkspaceInit = true }

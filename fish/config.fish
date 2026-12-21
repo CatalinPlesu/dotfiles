@@ -50,6 +50,11 @@ if status is-interactive
     bind -M insert \cv edit_command_buffer
     bind -M default \cv edit_command_buffer
 
+    # Expand abbreviations on Tab before completing (so home/D<TAB> -> ~/Downloads)
+    # Bound in both modes: insert (vi) and default (emacs/portable)
+    bind \t 'commandline -f expand-abbr complete'
+    bind -M insert \t 'commandline -f expand-abbr complete'
+
     # FZF / Utility Shortcuts
     bind -M insert \cf 'cd (dirname (fzf)); commandline -f repaint'
     bind -M insert \ce 'nvim (fzf); commandline -f repaint'
@@ -64,6 +69,13 @@ if status is-interactive
     type -q starship; and starship init fish | source
     type -q mise; and mise activate fish | source
     type -q zoxide; and zoxide init fish | source
+
+    # -------------------------------------------------------------------------
+    # 5. Abbreviations
+    # -------------------------------------------------------------------------
+    # Plain abbrs only expand on Space/Enter, so "home/Downloads" needs a
+    # regex abbr + function (see functions/_expand_home.fish).
+    abbr -a home_path --position anywhere --regex '^home(/.*)?$' --function _expand_home
 end
 
 # Qwen Code PATH block begin

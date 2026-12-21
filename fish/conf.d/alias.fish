@@ -16,17 +16,11 @@ if status is-interactive
     alias rm="rm -iv"
 
     # Editors & misc
-    alias b=btop
     alias v=nvim
     alias vi='nvim -u NONE'
     alias hx=helix
     alias V=sudoedit
     alias t='tmux new-session -A -s main'
-
-    # Package Manager Shortcuts (Paru / Pacman)
-    alias ss='paru -Ss'
-    alias s='paru -S'
-    alias syu='paru -Syu'
 
     # Git
     alias gst='git status'

@@ -29,7 +29,6 @@ if status is-interactive
 
     # edit config / window menu
     alias e="bash ~/scripts/edit_config.sh"
-    alias h="bash ~/scripts/window_menu.sh"
 
     # MISC
     alias wget_website='wget --recursive --no-clobber --page-requisites --html-extension --convert-links --restrict-file-names=windows --domains website.org --no-parent '

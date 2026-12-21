@@ -25,10 +25,6 @@ if status is-interactive
     # XDG-style extras (port of shell/env)
     set -gx LESSHISTFILE -
     set -gx TMUX_TMPDIR $XDG_RUNTIME_DIR
-    set -gx CARGO_HOME "$XDG_DATA_HOME/cargo"
-    set -gx GOPATH "$XDG_DATA_HOME/go"
-    set -gx NODE_REPL_HISTORY "$XDG_DATA_HOME/node_repl_history"
-    set -gx NPM_CONFIG_USERCONFIG "$XDG_CONFIG_HOME/npm/npmrc"
 
     function update_path_cwd --on-variable PWD
         if set -q PWD_PREV

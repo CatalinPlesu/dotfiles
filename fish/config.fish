@@ -49,44 +49,12 @@ if status is-interactive
     bind -M insert \cf 'cd (dirname (fzf)); commandline -f repaint'
     bind -M insert \ce 'nvim (fzf); commandline -f repaint'
     bind -M insert \cz 'cd (cat ~/.z | cut -d "|" -f 1 | fzf); commandline -f repaint'
-    bind -M insert \ct 'nautilus . >/dev/null 2>&1 &; commandline -f repaint'
+    bind -M insert \ct 'dolphin . >/dev/null 2>&1 &; commandline -f repaint'
 
     # -------------------------------------------------------------------------
-    # 4. Aliases
+    # 4. Tool Integrations
     # -------------------------------------------------------------------------
-    # System & Core
-    alias ls='eza'
-    alias l='ls -l'
-    alias la='ls -a'
-    alias lx='ls -lbhHigUmuSa@'
-    alias lah='ls -lah'
-    alias tree='eza -l --tree --level=2 --git-ignore --long --icons --git'
-    alias grep='grep --color=auto'
-    alias diff='diff --color'
-    alias ip='ip --color=auto'
-
-    alias cp="cp -iv"
-    alias mv="mv -iv"
-    alias rm="rm -iv"
-
-    # Terminal & Editors
-    alias b=btop
-    alias v=nvim
-    alias t='tmux new-session -A -s main'
-
-    # Package Manager Shortcuts (Paru / Pacman)
-    alias ss='paru -Ss'
-    alias s='paru -S'
-    alias syu='paru -Syu'
-
-    # Git
-    alias gst='git status'
-    alias glt='git log --oneline --decorate --graph'
-    alias glta='git log --graph --pretty=\'%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset\' --all'
-
-    # -------------------------------------------------------------------------
-    # 5. Tool Integrations
-    # -------------------------------------------------------------------------
+    # (aliases live in conf.d/alias.fish)
     type -q atuin; and atuin init fish | source
     type -q starship; and starship init fish | source
     type -q mise; and mise activate fish | source

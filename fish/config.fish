@@ -12,8 +12,8 @@ if status is-interactive
     # 1. Environment Variables
     # -------------------------------------------------------------------------
     set -gx EDITOR nvim
-    set -gx TERMINAL ghostty
-    set -gx BROWSER qutebrowser
+    set -gx TERMINAL kitty
+    set -gx BROWSER waterfox
     set -gx SUDO_EDITOR nvim
 
     # -------------------------------------------------------------------------

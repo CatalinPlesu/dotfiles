@@ -7,6 +7,11 @@ if test -f "$_host_config"
     source "$_host_config"
 end
 
+# Nix (added by Nix installer) - inlined from conf.d/nix.fish
+if test -e ~/.nix-profile/etc/profile.d/nix.fish
+    source ~/.nix-profile/etc/profile.d/nix.fish
+end
+
 if status is-interactive
     # -------------------------------------------------------------------------
     # 1. Environment Variables

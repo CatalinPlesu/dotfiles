@@ -260,24 +260,38 @@ require("lazy").setup({
 		},
 	},
 
-	-- Notifications
+	-- Notifications (sleek, full-width bars at the top of the screen)
 	{
-		"rcarriga/nvim-notify",
+		"folke/snacks.nvim",
 		event = "VeryLazy",
 		opts = {
-			max_height = function()
-				return math.floor(vim.o.lines * 0.75)
-			end,
-			max_width = function()
-				return math.floor(vim.o.columns * 0.75)
-			end,
-			background_colour = "#000000",
-			timeout = 3000,
+			notifier = {
+				enabled = true,
+				timeout = 2500,
+				style = "minimal", -- no border, just icon + message
+				top_down = true, -- stack from the top edge
+				width = { min = 40, max = 1.0 }, -- full screen width
+				margin = { top = 0, right = 0, bottom = 0 }, -- flush with screen edges
+				padding = true,
+				gap = 0,
+				sort = { "level", "added" },
+				icons = {
+					error = " ",
+					warn = " ",
+					info = " ",
+					debug = " ",
+					trace = " ",
+				},
+			},
 		},
 		config = function(_, opts)
-			local notify = require("notify")
-			notify.setup(opts)
-			vim.notify = notify
+			require("snacks").setup(opts) -- sets vim.notify automatically
+			vim.keymap.set("n", "<leader>uN", function()
+				snacks.notifier.hide()
+			end, { desc = "UI: Dismiss all notifications" })
+			vim.keymap.set("n", "<leader>uH", function()
+				snacks.notifier.show_history()
+			end, { desc = "UI: Notification history" })
 		end,
 	},
 

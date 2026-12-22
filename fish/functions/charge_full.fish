@@ -5,7 +5,7 @@ function charge_full --description "unlock Framework battery ceiling to 100%"
     sudo ectool fwchargelimit 100
 end
 
-function charge_normal --description "reset Framework battery ceiling to 80%"
-    echo "Resetting battery ceiling to 80%..."
-    sudo ectool fwchargelimit 80
+function charge_normal --description "reset Framework battery ceiling to 50%"
+    echo "Resetting battery ceiling to 50%..."
+    sudo ectool fwchargelimit 50
 end

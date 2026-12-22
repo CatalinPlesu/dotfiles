@@ -39,7 +39,8 @@ nvim/*lock*
 !/warpd/**
 !/keyd/
 !/keyd/**
-/flameshot/
+!/flameshot/
+!/flameshot/**
 
 
 

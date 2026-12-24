@@ -16,7 +16,9 @@ if status is-interactive
     alias rm="rm -iv"
 
     # Editors & misc
+    alias y=yazi
     alias v=nvim
+    alias vim=nvim
     alias vi='nvim -u NONE'
     alias hx=helix
     alias V=sudoedit

@@ -1,8 +1,0 @@
-theme = "carbonfox"
-
-[editor.lsp]
-display-inlay-hints = false
-
-[editor]
-auto-completion = false
-line-number = "relative"

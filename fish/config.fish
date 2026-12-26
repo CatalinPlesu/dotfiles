@@ -70,6 +70,12 @@ if status is-interactive
     type -q mise; and mise activate fish | source
     type -q zoxide; and zoxide init fish | source
 
+    # kubectl: generate fish completions once (alias k wraps kubectl)
+    if type -q kubectl; and not test -f ~/.config/fish/completions/kubectl.fish
+        mkdir -p ~/.config/fish/completions
+        kubectl completion fish >~/.config/fish/completions/kubectl.fish
+    end
+
     # -------------------------------------------------------------------------
     # 5. Abbreviations
     # -------------------------------------------------------------------------

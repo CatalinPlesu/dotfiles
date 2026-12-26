@@ -29,6 +29,9 @@ if status is-interactive
     alias glt='git log --oneline --decorate --graph'
     alias glta='git log --graph --pretty=\'%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset\' --all'
 
+    # Kubernetes
+    alias k=kubectl
+
     # X11 clipboard
     alias copy="xsel -ib"
     alias paste="xsel -ob"

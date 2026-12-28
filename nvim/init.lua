@@ -840,19 +840,12 @@ require("lazy").setup({
 			}
 			ts.install(parsers)
 
-			-- Replaces old `auto_install = true`: install parser on demand, then enable.
+			-- Enable treesitter highlighting + indent when a parser is available.
 			vim.api.nvim_create_autocmd("FileType", {
 				callback = function(args)
-					-- Try to enable treesitter highlighting + indent.
 					local ok = pcall(vim.treesitter.start, args.buf)
 					if ok then
 						vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-					else
-						-- Parser missing: map filetype -> parser name and install async.
-						local lang = vim.treesitter.language.get_lang(args.match)
-						if lang then
-							ts.install({ lang })
-						end
 					end
 				end,
 			})
